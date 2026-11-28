@@ -1,0 +1,17 @@
+# AK Glazing
+
+> Windows, doors, glazing and home improvement options for homes across Enfield and North London.
+
+AK Glazing helps homeowners explore made-to-measure windows, entrance and garden doors, residential glazing, roof glazing, conservatories and glazed extensions. The site includes service information, details about the business, a contact form and a privacy notice.
+
+## Pages
+
+- [Home](/): Overview of AK Glazing and its services.
+- [Windows](/windows): Window styles, frame and glazing options.
+- [Doors](/doors): Entrance, patio and garden door options.
+- [Glazing](/glazing): Double, triple and secondary glazing information.
+- [Extensions and conservatories](/extensions): Conservatories, orangeries and glazed extensions.
+- [Roof glazing](/roof-glazing): Roof windows, skylights and roof lantern options.
+- [About AK Glazing](/about): The business and its approach to home projects.
+- [Contact AK Glazing](/quote): Send details about a window, door or glazing project.
+- [Privacy notice](/privacy): How website enquiry information is handled.
