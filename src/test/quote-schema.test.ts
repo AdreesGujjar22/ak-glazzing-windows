@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { quoteRequestSchema } from "@/lib/quote-schema";
-import { submitQuoteRequest } from "@/lib/quote.functions";
+import { submitQuoteRequest } from "@/lib/quote-email";
 
 const validRequest = {
   name: "A. Customer",

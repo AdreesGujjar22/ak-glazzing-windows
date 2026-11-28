@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { PageIntro, QuoteForm, SiteLayout, pageHead } from "@/components/site";
 
-export const Route = createFileRoute("/quote")({
+export const Route = createFileRoute("/contact-us")({
   staticData: { sitemap: true },
-  head: () => pageHead("Contact AK Glazing | Window & Door Projects in Enfield", "Tell AK Glazing about your window, door or glazing project in Enfield and North London. Share a few details and we’ll be in touch.", "/quote", { breadcrumbLabel: "Contact us", pageType: "ContactPage" }),
+  head: () => pageHead("Contact AK Glazing | Window & Door Projects in Enfield", "Tell AK Glazing about your window, door or glazing project in Enfield and North London. Share a few details and we’ll be in touch.", "/contact-us", { breadcrumbLabel: "Contact us", pageType: "ContactPage" }),
   component: QuotePage,
 });
 
