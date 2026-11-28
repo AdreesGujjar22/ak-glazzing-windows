@@ -1,7 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, ChevronDown, Mail, Menu, MessageCircle, Phone, X } from "lucide-react";
-import { useServerFn } from "@tanstack/react-start";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -405,7 +404,6 @@ type FormValues = Omit<QuoteRequestInput, "service"> & { service: QuoteRequestIn
 type FormErrors = Partial<Record<keyof FormValues | "privacy", string>>;
 
 export function QuoteForm() {
-  const submitRequest = useServerFn(submitQuoteRequest);
   const [values, setValues] = useState<FormValues>({ name: "", email: "", phone: "", postcode: "", service: "", message: "" });
   const [errors, setErrors] = useState<FormErrors>({});
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
@@ -430,8 +428,7 @@ export function QuoteForm() {
 
     setStatus("sending");
     try {
-      const result = await submitRequest({ data: parsed.data });
-      if (!result.ok) throw new Error("Request could not be saved");
+      await submitQuoteRequest(parsed.data);
       setStatus("success");
     } catch {
       setStatus("error");

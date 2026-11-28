@@ -24,7 +24,7 @@ function PrivacyPage() {
           </section>
           <section>
             <h2 className="font-heading text-xl font-bold text-foreground">Storage and sharing</h2>
-            <p className="mt-3">Your enquiry is stored in the website’s managed hosting and database services. We do not sell your personal information. We may use service providers who help operate the website and store enquiries, with access limited to what is needed for that purpose.</p>
+            <p className="mt-3">Your enquiry is sent to AK Glazing by email using EmailJS and its connected email service. We do not sell your personal information. These service providers process your details to deliver and store enquiries.</p>
           </section>
           <section>
             <h2 className="font-heading text-xl font-bold text-foreground">How long we keep information</h2>

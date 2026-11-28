@@ -1,6 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { quoteRequestSchema } from "@/lib/quote-schema";
+import { submitQuoteRequest } from "@/lib/quote.functions";
 
 const validRequest = {
   name: "A. Customer",
@@ -39,5 +40,40 @@ describe("quote request validation", () => {
   it("requires a service selection", () => {
     const { service: _service, ...requestWithoutService } = validRequest;
     expect(quoteRequestSchema.safeParse(requestWithoutService).success).toBe(false);
+  });
+});
+
+describe("EmailJS quote submission", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it("sends the validated enquiry to the configured template", async () => {
+    vi.stubEnv("VITE_EMAILJS_SERVICE_ID", "service_test");
+    vi.stubEnv("VITE_EMAILJS_TEMPLATE_ID", "template_test");
+    vi.stubEnv("VITE_EMAILJS_PUBLIC_KEY", "public_test");
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal("fetch", fetchMock);
+    const data = quoteRequestSchema.parse(validRequest);
+
+    await submitQuoteRequest(data);
+
+    expect(fetchMock).toHaveBeenCalledWith("https://api.emailjs.com/api/v1.0/email/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ service_id: "service_test", template_id: "template_test", user_id: "public_test", template_params: data }),
+    });
+  });
+
+  it("reports missing configuration and failed delivery", async () => {
+    vi.stubEnv("VITE_EMAILJS_SERVICE_ID", "");
+    await expect(submitQuoteRequest(quoteRequestSchema.parse(validRequest))).rejects.toThrow("EmailJS is not configured.");
+
+    vi.stubEnv("VITE_EMAILJS_SERVICE_ID", "service_test");
+    vi.stubEnv("VITE_EMAILJS_TEMPLATE_ID", "template_test");
+    vi.stubEnv("VITE_EMAILJS_PUBLIC_KEY", "public_test");
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
+    await expect(submitQuoteRequest(quoteRequestSchema.parse(validRequest))).rejects.toThrow("Request could not be sent.");
   });
 });

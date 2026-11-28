@@ -1,24 +1,24 @@
-import { createServerFn } from "@tanstack/react-start";
+import type { QuoteRequestInput } from "@/lib/quote-schema";
 
-import { quoteRequestSchema } from "@/lib/quote-schema";
+export async function submitQuoteRequest(data: QuoteRequestInput) {
+  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-export const submitQuoteRequest = createServerFn({ method: "POST" })
-  .inputValidator((input) => quoteRequestSchema.parse(input))
-  .handler(async ({ data }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("quote_requests").insert({
-      name: data.name,
-      email: data.email,
-      phone: data.phone || null,
-      postcode: data.postcode,
-      service: data.service,
-      message: data.message,
-    });
+  if (!serviceId || !templateId || !publicKey) {
+    throw new Error("EmailJS is not configured.");
+  }
 
-    if (error) {
-      console.error("Could not save quote request.", error.message);
-      return { ok: false as const };
-    }
-
-    return { ok: true as const };
+  const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      service_id: serviceId,
+      template_id: templateId,
+      user_id: publicKey,
+      template_params: data,
+    }),
   });
+
+  if (!response.ok) throw new Error("Request could not be sent.");
+}
