@@ -55,8 +55,11 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="bg-primary text-primary-foreground">
-        <div className="page-shell flex min-h-9 items-center justify-end">
-          <SocialLinks variant="top" />
+        <div className="page-shell flex min-h-12 items-center justify-center py-2">
+          <a aria-label="Call AK Glazing on 07928 516083" className="flex flex-wrap items-baseline justify-center gap-x-3" href="tel:+447928516083">
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-primary-foreground/75">Call AK Glazing</span>
+            <span className="text-lg font-bold tracking-[0.08em] sm:text-2xl">07928 516083</span>
+          </a>
         </div>
       </div>
       <header className="sticky top-0 z-40 border-b border-border bg-background">
@@ -154,7 +157,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             </Link>
             <p className="mt-4 text-sm leading-6 text-background/75">Windows, doors and glazing, considered for your home and the way you live.</p>
             <p className="mt-3 text-sm text-background/75">Serving Enfield and North London.</p>
-            <SocialLinks className="mt-6" variant="footer" />
+            <SocialLinks className="mt-6" />
           </div>
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-background/50">Services</h2>
@@ -218,13 +221,13 @@ const socialProfiles = [
   { label: "TikTok", href: "https://www.tiktok.com/@your-profile" },
 ];
 
-function SocialLinks({ className = "", variant }: { className?: string; variant: "top" | "footer" }) {
+function SocialLinks({ className = "" }: { className?: string }) {
   return (
     <nav aria-label="AK Glazing social media" className={`flex items-center gap-3 ${className}`}>
       {socialProfiles.map(({ href, label }) => (
         <a
           aria-label={`AK Glazing on ${label}`}
-          className={`grid size-9 place-items-center rounded-full transition-colors ${variant === "top" ? "text-primary-foreground hover:bg-primary-foreground/15" : "border border-background/20 text-background/75 hover:border-background/50 hover:text-background"}`}
+          className="grid size-9 place-items-center rounded-full border border-background/20 text-background/75 transition-colors hover:border-background/50 hover:text-background"
           href={href}
           key={label}
           rel="noreferrer"
