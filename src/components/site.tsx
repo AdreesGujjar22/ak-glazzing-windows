@@ -57,7 +57,6 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <div className="bg-primary text-primary-foreground">
         <div className="page-shell flex min-h-12 items-center justify-center py-2">
           <a aria-label="Call AK Glazing on 07928 516083" className="flex flex-wrap items-baseline justify-center gap-x-3" href="tel:+447928516083">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-primary-foreground/75">Call AK Glazing</span>
             <span className="text-lg font-bold tracking-[0.08em] sm:text-2xl">07928 516083</span>
           </a>
         </div>

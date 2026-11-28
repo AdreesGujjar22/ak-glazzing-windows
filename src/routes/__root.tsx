@@ -8,7 +8,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -153,6 +153,45 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <BrandLoader />
     </QueryClientProvider>
+  );
+}
+
+function BrandLoader() {
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const startedAt = performance.now();
+    let hideTimer: number | undefined;
+    const hideWhenReady = () => {
+      hideTimer = window.setTimeout(() => setVisible(false), Math.max(0, 700 - (performance.now() - startedAt)));
+    };
+    const maxTimer = window.setTimeout(() => setVisible(false), 2500);
+
+    if (document.readyState === "complete") hideWhenReady();
+    else window.addEventListener("load", hideWhenReady, { once: true });
+
+    return () => {
+      window.clearTimeout(maxTimer);
+      if (hideTimer !== undefined) window.clearTimeout(hideTimer);
+      window.removeEventListener("load", hideWhenReady);
+    };
+  }, []);
+
+  if (!visible) return null;
+
+  return (
+    <div aria-label="Loading AK Glazing" className="brand-loader" role="status">
+      <div className="brand-loader__emblem">
+        <svg aria-hidden="true" className="brand-loader__ring" viewBox="0 0 240 240">
+          <circle className="brand-loader__track" cx="120" cy="120" r="108" />
+          <circle className="brand-loader__progress" cx="120" cy="120" r="108" />
+        </svg>
+        <div className="brand-loader__logo">
+          <img alt="AK Glazing" height="1024" src="/web-logo.png" width="1536" />
+        </div>
+      </div>
+    </div>
   );
 }

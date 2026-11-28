@@ -176,6 +176,68 @@
 }
 
 @layer components {
+  .brand-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: var(--color-primary);
+  }
+
+  .brand-loader__emblem {
+    position: relative;
+    display: grid;
+    width: min(15rem, 76vw);
+    aspect-ratio: 1;
+    place-items: center;
+  }
+
+  .brand-loader__ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  .brand-loader__track,
+  .brand-loader__progress {
+    fill: none;
+    stroke-width: 3;
+  }
+
+  .brand-loader__track {
+    stroke: color-mix(in oklch, var(--color-primary-foreground) 24%, transparent);
+  }
+
+  .brand-loader__progress {
+    stroke: var(--color-primary-foreground);
+    stroke-dasharray: 679;
+    stroke-dashoffset: 679;
+    stroke-linecap: round;
+    animation: loader-progress 2400ms cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+  }
+
+  .brand-loader__logo {
+    display: grid;
+    width: 72%;
+    aspect-ratio: 1.5;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: white;
+    padding: 0.5rem;
+    box-shadow: 0 10px 32px oklch(0.15 0.04 160 / 0.2);
+  }
+
+  .brand-loader__logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
   .site-card {
     border: 1px solid color-mix(in oklch, var(--color-border) 82%, transparent);
     border-radius: 1rem;
@@ -234,6 +296,12 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes loader-progress {
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
